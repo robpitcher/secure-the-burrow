@@ -10,7 +10,7 @@ Work through this list before the workshop. Each module's `facilitator.md` has t
 - [ ] Identify the organization owner, repository admins and participating teams.
 - [ ] Allow GitHub Actions in learner copies. Code scanning default setup, CodeQL workflows and dependency review run on Actions.
 - [ ] Check Codespaces access and billing for the organization, or arrange local VS Code with the dev container.
-- [ ] Open a fresh copy and confirm the [environment checks](../README.md#get-started).
+- [ ] Open a fresh copy and confirm the [environment checks](../README.md#run-burrow).
 
 ## Per module
 

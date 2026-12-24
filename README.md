@@ -5,9 +5,13 @@
 
 Instructor-led GitHub Advanced Security workshops for developers, security teams and engineering leaders.
 
-**Status:** All seven modules are written. 🚧 marks a module that hasn't had its first dry run yet, so some steps or GitHub UI labels may not match.
+## Get started
+
+[Use this template](https://github.com/robpitcher/secure-the-burrow/generate) to bring the labs into your sandbox org, then work through the modules below.
 
 ## Modules
+
+**Status:** All seven modules are written. 🚧 marks a module that hasn't had its first dry run yet, so some steps or GitHub UI labels may not match.
 
 | Guide | Duration | Who it's for | Status |
 | --- | --- | --- | --- |
@@ -26,32 +30,13 @@ New to GitHub security features? Warm up with the [Secure Code Game](https://git
 
 *Burrow: cozy stays for small, fluffy travelers.* Hamster hosts list their burrows. Guests search for a place to stay, book it and leave a review. Sir Nibbles prefers the Tube Maze Penthouse.
 
-## Get started
-
-1. Once the repository is [available as a template](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template), select **Use this template**.
-2. Select **Create a new repository**.
-3. Create a private copy in your workshop organization.
-4. [Open a codespace](https://docs.github.com/en/codespaces/developing-in-a-codespace/creating-a-codespace-for-a-repository) on **your copy**.
-5. In the terminal, run:
-
-   ```bash
-   python --version
-   ```
-
-   Expect Python 3.12.x.
-6. Run:
-
-   ```bash
-   codeql version
-   ```
-
-   Expect the CodeQL CLI version and installation path.
-
-The dev container (`.devcontainer/devcontainer.json`) also installs the CodeQL extension for VS Code. If Codespaces is unavailable, open a local clone in VS Code with Dev Containers on an x64 Docker host.
-
 ## Run Burrow
 
-You need Python 3.12. From the repository root, run:
+[Open a codespace](https://docs.github.com/en/codespaces/developing-in-a-codespace/creating-a-codespace-for-a-repository) on your copy of the template. The dev container (`.devcontainer/devcontainer.json`) installs Python 3.12, the CodeQL CLI and the CodeQL extension for VS Code. If Codespaces is unavailable, open a local clone in VS Code with Dev Containers on an x64 Docker host.
+
+To check the environment, run `python --version` and expect Python 3.12.x. Then run `codeql version` and expect the CodeQL CLI version and installation path.
+
+Then, from the repository root, run:
 
 ```
 python app/dev.py
