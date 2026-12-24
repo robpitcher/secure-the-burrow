@@ -5,6 +5,9 @@
 
 Instructor-led GitHub Advanced Security workshops for developers, security teams and engineering leaders.
 
+> [!TIP]
+> **Start here:** Read the guides on the [workshop site](https://robpitcher.github.io/secure-the-burrow/). To do the labs, [use this template](https://github.com/robpitcher/secure-the-burrow/generate) to create your own copy, then follow [Get started](#get-started).
+
 **Status:** All seven modules are written. 🚧 marks a module that hasn't had its first dry run yet, so some steps or GitHub UI labels may not match.
 
 ## Modules
@@ -28,7 +31,7 @@ New to GitHub security features? Warm up with the [Secure Code Game](https://git
 
 ## Get started
 
-1. Once the repository is [available as a template](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template), select **Use this template**.
+1. On the [template repository](https://github.com/robpitcher/secure-the-burrow), select **Use this template**. For details, see [Creating a repository from a template](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template).
 2. Select **Create a new repository**.
 3. Create a private copy in your workshop organization.
 4. [Open a codespace](https://docs.github.com/en/codespaces/developing-in-a-codespace/creating-a-codespace-for-a-repository) on **your copy**.
