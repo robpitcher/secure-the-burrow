@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}Host{% endblock %}
+{% block content %}
+{% if not host %}
+  <h1 class="page-title">Host dashboard</h1>
+  <p class="lead">Pick your host name to see upcoming guests and add photos to your burrows.</p>
+  <div class="grid">
+    {% for name in hosts %}
+      <a class="card" href="{{ url_for('burrow.host', name=name) }}">
+        <div><small>Host</small><h3>{{ name }}</h3><div class="rate">Open dashboard <span aria-hidden="true">&rarr;</span></div></div>
+      </a>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="section-title">
+    <h1>Hi, {{ host }}</h1>
+    <a href="{{ url_for('burrow.host') }}">Switch host</a>
+  </div>
+  <section class="panel wide">
+    <h2>Upcoming guests</h2>
+    {% if guests %}
+      <div class="table">
+        <table>
+          <thead><tr><th scope="col">Guest</th><th scope="col">Burrow</th><th scope="col">Check-in</th><th scope="col">Check-out</th><th scope="col">Code</th></tr></thead>
+          <tbody>
+            {% for stay in guests %}
+              <tr>
+                <td>{{ stay.guest }}</td>
+                <td>{{ stay.name }}</td>
+                <td>{{ stay.check_in|nice_date('%a %d %b') }}</td>
+                <td>{{ stay.check_out|nice_date('%a %d %b') }}</td>
+                <td><a href="{{ url_for('burrow.booking', code=stay.code) }}">{{ stay.code }}</a></td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p>No upcoming guests yet.</p>
+    {% endif %}
+  </section>
+  {% for burrow in burrows %}
+    <section class="panel wide" id="burrow-{{ burrow.id }}">
+      <div class="section-title">
+        <h2>{{ burrow.name }}</h2>
+        <a href="{{ url_for('burrow.listing', listing_id=burrow.id) }}">View listing</a>
+      </div>
+      <div class="host-photos">
+        {% for photo in gallery[burrow.id] %}
+          <figure>
+            <img src="{{ url_for('burrow.photos', file=photo.thumb or photo.file) }}" alt="">
+            <figcaption>{{ photo.caption }}</figcaption>
+          </figure>
+        {% endfor %}
+      </div>
+      <form class="add-photo" action="{{ url_for('burrow.add_photo') }}" method="post" enctype="multipart/form-data">
+        <h3>Add a photo</h3>
+        <input type="hidden" name="listing" value="{{ burrow.id }}">
+        <label>Photo <input type="file" name="photo" accept="image/jpeg,image/png" required></label>
+        <label>Caption <input name="caption" maxlength="80" placeholder="The wheel at sunrise" required></label>
+        <label>Thumbnail size
+          <select name="size">
+            {% for value, label in sizes.items() %}
+              <option value="{{ value }}"{% if value == "240" %} selected{% endif %}>{{ label }} ({{ value }} px)</option>
+            {% endfor %}
+          </select>
+        </label>
+        <button>Add to gallery</button>
+      </form>
+    </section>
+  {% endfor %}
+{% endif %}
+{% endblock %}

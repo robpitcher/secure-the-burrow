@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}{{ error.name }}{% endblock %}
+{% block content %}
+<section class="panel">
+  <h1>{{ error.name }}</h1>
+  <p>{{ error.description }}</p>
+  <a href="{{ url_for('burrow.home') }}">Back to the burrows</a>
+</section>
+{% endblock %}

@@ -1,0 +1,20 @@
+{
+  "name": "Burrow workshops",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "features": {
+    "ghcr.io/devcontainers/features/dotnet:2": {
+      "version": "10.0"
+    }
+  },
+  "remoteUser": "vscode",
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-python.python", "GitHub.vscode-codeql"],
+      "settings": {
+        "codeQL.cli.executablePath": "/opt/codeql/codeql"
+      }
+    }
+  }
+}

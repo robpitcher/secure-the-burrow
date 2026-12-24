@@ -1,0 +1,6 @@
+scripts:
+  - name: Run Burrow
+    command: python app/dev.py
+
+server_ready_pattern: 'Running on (https?://[^\s\x1b]+)'
+auto_open_in_browser: true

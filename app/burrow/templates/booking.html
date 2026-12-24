@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Stay {{ stay.code }}{% endblock %}
+{% block content %}
+{% set status = stay_status(stay) %}
+<div class="split">
+  <img class="photo" src="{{ url_for('burrow.photos', file=cover) }}" alt="">
+  <section class="panel">
+    <small>{{ status }}</small>
+    <h1>{{ stay.name }}</h1>
+    <p>{{ stay.guest }} stays with {{ stay.host }} in {{ stay.neighborhood }}.</p>
+    <dl>
+      <dt>Confirmation code</dt><dd><strong class="code">{{ stay.code }}</strong></dd>
+      <dt>Check-in</dt><dd>{{ stay.check_in|nice_date }}</dd>
+      <dt>Check-out</dt><dd>{{ stay.check_out|nice_date }}</dd>
+      <dt>Paid</dt><dd>{{ nights * stay.seeds }} seeds for {{ nights }} night{{ "s" if nights != 1 }}</dd>
+    </dl>
+    {% if stay.review %}
+      <h2>Review</h2>
+      <blockquote><p>&ldquo;{{ stay.review }}&rdquo;</p></blockquote>
+    {% elif status == "Completed" %}
+      <form method="post">
+        <label>How was your stay? <textarea name="review" maxlength="300" rows="3" required></textarea></label>
+        <button>Post review</button>
+      </form>
+    {% else %}
+      <p class="hint">You can leave a review after check-out.</p>
+    {% endif %}
+    <p><a href="{{ url_for('burrow.listing', listing_id=stay.listing_id) }}">View the burrow</a></p>
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 300" width="900" height="600">
+  <title>Quiet Hay Cottage</title>
+  <rect width="450" height="300" fill="#bfe0de"/>
+  <circle cx="348" cy="68" r="40" fill="#fff0b6"/>
+  <path d="M-10 82q12-23 39-19 25-46 58-3 30-4 38 22M264 104q9-16 28-14 20-32 41 0 21-2 24 14" fill="#fff9e9"/>
+  <path d="M0 146Q108 81 244 156Q322 90 450 121V300H0" fill="#a9b768"/>
+  <path d="M0 184Q116 129 251 192T450 158V300H0" fill="#6f8c50"/>
+  <g stroke="#573523" stroke-width="4" stroke-linejoin="round">
+      <path d="M330 232V100" stroke-width="17"/>
+      <path d="M330 230V100" stroke="#ac683b" stroke-width="10"/>
+      <path d="M283 117Q235 85 286 58Q310-14 364 35Q425 38 403 90Q420 130 359 122Q311 147 283 117Z" fill="#789445"/>
+      <path d="M89 224V133H306V224Z" fill="#ffde99"/>
+      <path d="M55 147Q98 110 109 51H277Q289 108 332 147Q312 162 292 149Q268 162 249 149Q222 162 199 149Q171 162 147 149Q126 162 105 149Q79 162 55 147Z" fill="#e7a432"/>
+      <path d="M104 133 134 79M148 122 161 67M190 134V99M235 116 224 70M279 132 266 101" stroke="#bf7926" stroke-linecap="round"/>
+    <g transform="translate(195 221)">
+      <path d="M-29 0V-34A29 29 0 0 1 29-34V0Z" fill="#50756d"/>
+      <circle cx="14" cy="-26" r="4" fill="#ffce65" stroke="none"/>
+        <circle cx="-62" cy="-35" r="17" fill="#fff0a5"/>
+        <path d="M-62-52v34m-17-17h34" stroke-width="3"/>
+        <circle cx="62" cy="-35" r="17" fill="#fff0a5"/>
+        <path d="M62-52v34m-17-17h34" stroke-width="3"/>
+    </g>
+    <path d="M0 228Q118 209 222 222T450 210V300H0" stroke="none" fill="#99af54"/>
+    <path d="M173 220q-5 15 35 27T157 301H313Q344 272 260 244T217 220" stroke="none" fill="#f8cc95"/>
+  </g>
+  <path d="M0 300V233Q42 195 70 238Q129 226 150 300M450 300V197Q395 171 387 233Q338 229 316 300" fill="#3f6746"/>
+    <path d="M23 248v22" stroke="#99af54" stroke-width="3"/>
+    <circle cx="23" cy="248" r="8" fill="#fff4d6"/>
+    <circle cx="23" cy="248" r="4" fill="#efa638"/>
+    <path d="M74 265v22" stroke="#99af54" stroke-width="3"/>
+    <circle cx="74" cy="265" r="8" fill="#fff4d6"/>
+    <circle cx="74" cy="265" r="4" fill="#efa638"/>
+    <path d="M100 278v22" stroke="#99af54" stroke-width="3"/>
+    <circle cx="100" cy="278" r="8" fill="#fff4d6"/>
+    <circle cx="100" cy="278" r="4" fill="#efa638"/>
+    <path d="M353 268v22" stroke="#99af54" stroke-width="3"/>
+    <circle cx="353" cy="268" r="8" fill="#fff4d6"/>
+    <circle cx="353" cy="268" r="4" fill="#efa638"/>
+    <path d="M409 236v22" stroke="#99af54" stroke-width="3"/>
+    <circle cx="409" cy="236" r="8" fill="#fff4d6"/>
+    <circle cx="409" cy="236" r="4" fill="#efa638"/>
+    <path d="M424 274v22" stroke="#99af54" stroke-width="3"/>
+    <circle cx="424" cy="274" r="8" fill="#fff4d6"/>
+    <circle cx="424" cy="274" r="4" fill="#efa638"/>
+</svg>

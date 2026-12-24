@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Checkout{% endblock %}
+{% block content %}
+<h1 class="page-title">Confirm and pay</h1>
+<div class="split">
+  <section class="panel summary">
+    <img src="{{ url_for('burrow.photos', file=cover) }}" alt="">
+    <small>{{ burrow.neighborhood }}</small>
+    <h2>{{ burrow.name }}</h2>
+    <dl>
+      <dt>Check-in</dt><dd>{{ trip.check_in|nice_date }}</dd>
+      <dt>Check-out</dt><dd>{{ trip.check_out|nice_date }}</dd>
+      <dt>{{ nights }} night{{ "s" if nights != 1 }} &times; {{ burrow.seeds }} seeds</dt><dd>{{ nights * burrow.seeds }} seeds</dd>
+      <dt class="total">Total</dt><dd class="total">{{ nights * burrow.seeds }} seeds</dd>
+    </dl>
+    <a href="{{ url_for('burrow.listing', listing_id=burrow.id, check_in=trip.check_in, check_out=trip.check_out, _anchor='reserve') }}">Change dates</a>
+  </section>
+  <section class="panel">
+    {% if passport %}
+      <h2>Pay with SeedPay</h2>
+      <p>Booking as <strong>{{ passport.name }}</strong>. SeedPay takes {{ nights * burrow.seeds }} seeds from your cheek pouch.</p>
+      <form method="post">
+        <input type="hidden" name="listing" value="{{ trip.listing }}">
+        <input type="hidden" name="check_in" value="{{ trip.check_in }}">
+        <input type="hidden" name="check_out" value="{{ trip.check_out }}">
+        <button>Pay with SeedPay</button>
+      </form>
+    {% else %}
+      <h2>Who's traveling?</h2>
+      <p>Burrow books stays with your Hamster Passport. Getting one takes a few seconds, then you'll come right back here.</p>
+      <a class="button" href="{{ url_for('burrow.passport') }}">Get a passport</a>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

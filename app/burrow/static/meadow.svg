@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 340">
+  <defs>
+    <g id="flower">
+      <path d="M0 0Q7 33 0 63M3 47Q-22 38-19 25Q-3 27 3 47M4 34Q10 13 23 15Q24 28 4 34" fill="#526c3f" stroke="#526c3f" stroke-width="4"/>
+      <path d="M0-19V19M-19 0H19M-14-14L14 14M14-14L-14 14" stroke="#fff9e2" stroke-width="15" stroke-linecap="round"/>
+      <circle r="10" fill="#ffad22"/>
+    </g>
+    <path id="spark" d="M0-16Q2-2 12 0Q2 2 0 16Q-2 2-12 0Q-2-2 0-16" fill="#af4a26"/>
+  </defs>
+  <circle cx="455" cy="160" r="129" fill="#ffbd61"/>
+  <path d="M64 127q3-20 32-19 23-51 64-9 37-6 48 28M474 92q10-21 33-18 24-42 55 0 25-2 30 18" fill="#fff2d7"/>
+  <path d="M0 340Q94 190 278 225Q446 124 600 173V340" fill="#b6bf73"/>
+  <path d="M37 340Q90 251 236 262T600 218V340" fill="#788e50"/>
+  <g stroke="#542d20" stroke-width="5" stroke-linejoin="round">
+    <g fill="#d77b3f">
+      <circle cx="230" cy="101" r="50"/><circle cx="421" cy="101" r="50"/>
+    </g>
+    <g fill="#faafa0" stroke="none">
+      <circle cx="230" cy="104" r="31"/><circle cx="421" cy="104" r="31"/>
+    </g>
+    <path d="M204 169C222 26 423 26 448 169C520 238 438 307 325 307S137 235 204 169Z" fill="#ed9955"/>
+    <path d="M190 218C201 159 284 209 306 116Q326 66 346 116C367 209 447 159 464 218Q451 290 326 290T190 218" stroke="none" fill="#fff1d7"/>
+    <g fill="#40251b" stroke="none">
+      <ellipse cx="264" cy="172" rx="11" ry="14"/><ellipse cx="388" cy="172" rx="11" ry="14"/>
+      <circle cx="261" cy="167" r="3.5" fill="white"/><circle cx="385" cy="167" r="3.5" fill="white"/>
+      <path d="M315 185Q326 180 337 185Q326 205 315 185"/>
+    </g>
+    <path d="M308 199Q317 211 326 197Q335 211 344 199M222 205l-49-11m49 22-48 8m256-19 49-11m-49 22 48 8" fill="none" stroke-width="3.5" stroke-linecap="round"/>
+    <g fill="#f6a18a" stroke="none"><ellipse cx="251" cy="203" rx="17" ry="9"/><ellipse cx="401" cy="203" rx="17" ry="9"/></g>
+    <path d="M80 341Q263 163 605 314V345H80" stroke="none" fill="#526c3f"/>
+    <path d="M246 273C212 265 240 222 267 235S281 283 246 273ZM407 273C441 265 413 222 386 235S372 283 407 273Z" fill="#ffd3b3"/>
+  </g>
+  <use href="#flower" transform="translate(146 269) rotate(-18)"/>
+  <use href="#flower" transform="translate(529 230) rotate(16) scale(1.2)"/>
+  <use href="#flower" transform="translate(462 307) rotate(-18) scale(.72)"/>
+  <use href="#spark" x="148" y="57"/><use href="#spark" x="506" y="137"/>
+  <use href="#spark" transform="translate(119 191) scale(.65)"/>
+  <path d="M195 320l-9-15m16 14 5-17m116-14-6-13m13 13 6-16m194 46-8-14m17 12 6-19" stroke="#a9b768" stroke-width="6" stroke-linecap="round"/>
+</svg>

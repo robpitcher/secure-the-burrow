@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Find a stay{% endblock %} | Burrow</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='burrow.css') }}">
+  <script src="{{ url_for('static', filename='burrow.js') }}" defer></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="{{ url_for('burrow.home') }}">
+      <svg width="43" height="40" viewBox="0 0 50 46" aria-hidden="true">
+        <g fill="#ed9253" stroke="currentColor" stroke-width="2.6">
+          <circle cx="11" cy="12" r="8"/><circle cx="39" cy="12" r="8"/>
+          <path d="M5 20Q8 5 25 5T45 20C56 35 42 43 25 43S-6 35 5 20Z"/>
+        </g>
+        <ellipse cx="25" cy="32" rx="15" ry="9" fill="#fff2d8"/>
+        <path d="M15 21v2m20-2v2m-11 5h2" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+      </svg>Burrow
+    </a>
+    <nav aria-label="Main">
+      <a href="{{ url_for('burrow.home') }}">Find a stay</a>
+      <a href="{{ url_for('burrow.trips') }}">Trips</a>
+      <a href="{{ url_for('burrow.host') }}">Host</a>
+      {% if session.passport %}
+        <a class="chip" href="{{ url_for('burrow.passport') }}"><span aria-hidden="true">&#9733;</span> {{ session.passport.name }}</a>
+      {% else %}
+        <a class="chip" href="{{ url_for('burrow.passport') }}">Get a passport</a>
+      {% endif %}
+    </nav>
+  </header>
+  <main>
+    {% for category, message in get_flashed_messages(with_categories=true) %}
+      <p class="flash {{ category }}" role="status">{{ message }}</p>
+    {% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer>Burrow &middot; A fictional booking site for a GitHub security workshop. It's intentionally insecure, so run it only on your own computer or codespace.</footer>
+</body>
+</html>

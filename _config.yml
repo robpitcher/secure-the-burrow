@@ -1,0 +1,100 @@
+# GitHub Pages site for the learner guides. See .github/instructions/pages.instructions.md.
+# Pages builds this with its built-in Jekyll when Settings > Pages uses "Deploy from a branch".
+# URL and baseurl come from jekyll-github-metadata, so don't hard-code them.
+# Content files have no front matter; titles and nav live in `defaults` below.
+
+title: Secure the Burrow
+description: Instructor-led GitHub Advanced Security workshops
+remote_theme: just-the-docs/just-the-docs@v0.12.0
+# Dark is the fallback; head_custom.html follows an explicit system light preference.
+color_scheme: dark
+
+plugins:
+  - jekyll-remote-theme
+  - jekyll-relative-links
+  - jekyll-readme-index
+  - jekyll-optional-front-matter
+  - jekyll-titles-from-headings
+  - jekyll-github-metadata
+  - jekyll-seo-tag
+  - jekyll-include-cache
+
+relative_links:
+  enabled: true
+  collections: false
+
+optional_front_matter:
+  remove_originals: true
+
+readme_index:
+  remove_originals: true
+
+search_enabled: true
+heading_anchors: true
+enable_copy_code_button: true
+back_to_top: true
+back_to_top_text: Back to top
+footer_content: "Burrow is fictional and intentionally vulnerable. Never deploy it."
+
+callouts:
+  note:
+    title: Note
+    color: blue
+  tip:
+    title: Tip
+    color: green
+  important:
+    title: Important
+    color: purple
+  warning:
+    title: Warning
+    color: yellow
+  caution:
+    title: Caution
+    color: red
+
+# Facilitator notes hold answer keys, so they stay in the repo and off the site.
+exclude:
+  - app/
+  - app-csharp/Program.cs
+  - app-csharp/BurrowSeed.cs
+  - app-csharp/BurrowApi.csproj
+  - app-csharp/Properties/
+  - codeql/
+  - docs/facilitator-guide.md
+  - modules/*/facilitator.md
+  # Community health files link to github.com-only paths such as ../../issues.
+  - CONTRIBUTING.md
+  - SECURITY.md
+  - SUPPORT.md
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
+
+  - scope: { path: "README.md" }
+    values: { title: Home, nav_order: 1 }
+
+  # Modules (learner guides)
+  - scope: { path: "modules/01-secret-protection/README.md" }
+    values: { title: "M1: Secret Protection", parent: Modules, nav_order: 1 }
+  - scope: { path: "modules/02-code-security/README.md" }
+    values: { title: "M2: Code Security", parent: Modules, nav_order: 2 }
+  - scope: { path: "modules/03-supply-chain/README.md" }
+    values: { title: "M3: Supply chain", parent: Modules, nav_order: 3 }
+  # 🚧 marks modules without a dry run yet. Remove it when the module's "Last verified" date is stamped.
+  - scope: { path: "modules/04-rollout-at-scale/README.md" }
+    values: { title: "M4: Rollout at scale", parent: Modules, nav_order: 4 }
+  - scope: { path: "modules/05-codeql-deep-dive/README.md" }
+    values: { title: "M5: CodeQL deep dive 🚧", parent: Modules, nav_order: 5, has_children: true, has_toc: false }
+  - scope: { path: "app-csharp/README.md" }
+    values: { title: Optional C# API, parent: "M5: CodeQL deep dive 🚧", grand_parent: Modules, nav_order: 1 }
+  - scope: { path: "modules/06-security-campaign-hack/README.md" }
+    values: { title: "M6: Security campaign hack 🚧", parent: Modules, nav_order: 6 }
+  - scope: { path: "modules/07-security-posture-review/README.md" }
+    values: { title: "M7: Security posture review 🚧", parent: Modules, nav_order: 7 }
+
+  - scope: { path: "docs/org-setup-checklist.md" }
+    values: { title: Organization checklist, nav_order: 3 }
