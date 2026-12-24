@@ -5,7 +5,7 @@
 
 Instructor-led GitHub Advanced Security workshops for developers, security teams and engineering leaders.
 
-To do the labs, [use this template](https://github.com/robpitcher/secure-the-burrow/generate) to create your own copy, then follow [Get started](#get-started).
+[Use this template](https://github.com/robpitcher/secure-the-burrow/generate) to bring the labs into your sandbox org, then work through the modules below.
 
 **Status:** All seven modules are written. 🚧 marks a module that hasn't had its first dry run yet, so some steps or GitHub UI labels may not match.
 
