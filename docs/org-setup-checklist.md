@@ -9,7 +9,7 @@ Work through this list before the workshop. Each module's `facilitator.md` has t
 - [ ] Make sure there are enough licenses for every learner who commits to a private or internal copy.
 - [ ] Identify the organization owner, repository admins and participating teams.
 - [ ] Allow GitHub Actions in learner copies. Code scanning default setup, CodeQL workflows, dependency review and the M6: Security campaign hack tests run on Actions.
-- [ ] Check Codespaces access and billing for the organization, or arrange local VS Code with the dev container.
+- [ ] Check Codespaces access and billing for the organization, or arrange local VS Code with the dev container on an x64 or arm64 Docker host.
 - [ ] Open a fresh copy and confirm the [environment checks](../README.md#set-up-your-environment).
 
 ## Per module
