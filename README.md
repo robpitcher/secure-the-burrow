@@ -36,7 +36,7 @@ The code looks like a working booking site so that alerts have realistic context
 
 Most labs happen on GitHub. Some also need a terminal.
 
-[Open a codespace](https://docs.github.com/en/codespaces/developing-in-a-codespace/creating-a-codespace-for-a-repository) on your copy of the template. The dev container (`.devcontainer/devcontainer.json`) installs Python 3.12, the CodeQL CLI and the CodeQL extension for VS Code. If Codespaces is unavailable, open a local clone in VS Code with Dev Containers on an x64 or arm64 Docker host, such as an Apple silicon Mac.
+[Open a codespace](https://docs.github.com/en/codespaces/developing-in-a-codespace/creating-a-codespace-for-a-repository) on your copy of the template. The dev container (`.devcontainer/devcontainer.json`) installs Python 3.12, the CodeQL CLI and the CodeQL extension for VS Code. If Codespaces is unavailable, open a local clone in VS Code with Dev Containers on an x64 or arm64 Docker host.
 
 To check the environment, run `python --version` and expect Python 3.12.x. Then run `codeql version` and expect the CodeQL CLI version and installation path.
 
