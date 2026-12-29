@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Trips{% endblock %}
+{% block content %}
+<h1 class="page-title">Trips</h1>
+<div class="split">
+  <section class="panel">
+    <h2>Your trips</h2>
+    {% if not passport %}
+      <p>Open your <a href="{{ url_for('burrow.passport') }}">Hamster Passport</a> to see your trips here.</p>
+    {% else %}
+      <ul class="trips">
+        {% for stay in stays %}
+          <li>
+            <a href="{{ url_for('burrow.booking', code=stay.code) }}"><strong>{{ stay.name }}</strong>
+              <span>{{ stay.check_in|nice_date('%d %b') }} to {{ stay.check_out|nice_date('%d %b %Y') }}</span></a>
+            <small>{{ stay_status(stay) }}</small>
+          </li>
+        {% else %}
+          <li>No trips yet. <a href="{{ url_for('burrow.home') }}">Find a stay</a>.</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  </section>
+  <section class="panel">
+    <h2>Look up a stay</h2>
+    <p>Have a confirmation code? Enter it to see that stay.</p>
+    <form action="{{ url_for('burrow.trips') }}">
+      <label>Confirmation code <input name="code" placeholder="TUBE-18" required></label>
+      <button>Find stay</button>
+    </form>
+  </section>
+</div>
+{% endblock %}

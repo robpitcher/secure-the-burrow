@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Hamster Passport{% endblock %}
+{% block content %}
+<h1 class="page-title">Hamster Passport</h1>
+{% if holder %}
+  <div class="split">
+    <section class="passport">
+      <small>Burrow Hamster Passport</small>
+      <h2>{{ holder.name }}</h2>
+      <dl>
+        <dt>Home</dt><dd>{{ holder.home or "Somewhere cozy" }}</dd>
+        <dt>Favorite snack</dt><dd>{{ holder.snack or "Anything crunchy" }}</dd>
+      </dl>
+      <div class="actions">
+        <a class="button" href="{{ url_for('burrow.download_passport') }}">Download passport</a>
+        <form method="post"><button class="quiet" name="action" value="sign-out">Sign out</button></form>
+      </div>
+    </section>
+    <section class="panel">
+      <h2>Stamps</h2>
+      <p>You get a stamp for every finished stay.</p>
+      <div class="stamps">
+        {% for stamp in stamps %}
+          <a class="stamp" href="{{ url_for('burrow.booking', code=stamp.code) }}"><strong>{{ stamp.neighborhood }}</strong>{{ stamp.check_out|nice_date('%b %Y') }}</a>
+        {% else %}
+          <p>No stamps yet. Book a stay to earn your first one.</p>
+        {% endfor %}
+      </div>
+    </section>
+  </div>
+{% else %}
+  <p class="lead">Your Hamster Passport tells Burrow who you are. You need one to book a stay.</p>
+  <div class="split">
+    <section class="panel">
+      <h2>Make a passport</h2>
+      <form method="post">
+        <label>Name <input name="name" maxlength="40" placeholder="Sir Nibbles" required></label>
+        <label>Home neighborhood <input name="home" maxlength="40" placeholder="Old Seed Quarter"></label>
+        <label>Favorite snack <input name="snack" maxlength="40" placeholder="Sunflower seeds"></label>
+        <button name="action" value="create">Make my passport</button>
+      </form>
+    </section>
+    <section class="panel">
+      <h2>Already have one?</h2>
+      <p>Import the passport file you downloaded last time.</p>
+      <form action="{{ url_for('burrow.import_passport') }}" method="post" enctype="multipart/form-data">
+        <label>Passport file <input type="file" name="passport" accept=".yaml,.yml" required></label>
+        <button>Import passport</button>
+      </form>
+    </section>
+  </div>
+{% endif %}
+{% endblock %}

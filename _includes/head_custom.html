@@ -1,0 +1,32 @@
+<script>
+  (function () {
+    if (typeof window.matchMedia !== "function" || !window.jtd) return;
+
+    var systemTheme;
+    try {
+      systemTheme = window.matchMedia("(prefers-color-scheme: light)");
+    } catch (error) {
+      console.warn("System theme preference could not be detected.", error);
+      return;
+    }
+
+    function followSystem() {
+      var theme = systemTheme.matches ? "light" : "default";
+      if (jtd.getTheme() !== theme) jtd.setTheme(theme);
+    }
+
+    followSystem();
+    if (systemTheme.addEventListener) systemTheme.addEventListener("change", followSystem);
+    else if (systemTheme.addListener) systemTheme.addListener(followSystem);
+  })();
+
+  /* Render GitHub-style alerts (> [!NOTE], > [!WARNING], ...) as theme callouts. */
+  document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll("blockquote > p:first-child").forEach(function (p) {
+      var match = p.innerHTML.match(/^\s*\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]\s*(<br\s*\/?>)?\s*/);
+      if (!match) return;
+      p.innerHTML = p.innerHTML.slice(match[0].length);
+      p.parentElement.classList.add(match[1].toLowerCase());
+    });
+  });
+</script>

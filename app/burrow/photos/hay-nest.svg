@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 300" width="900" height="600">
+  <title>Inside the Quiet Hay Cottage</title>
+  <rect width="450" height="300" fill="#d7eee8"/>
+  <path d="M0 0H450V24Q225 44 0 24Z" fill="#e7a432"/>
+  <path d="M30 0 44 30M90 0 98 34M150 0 154 36M210 0V38M270 0 266 36M330 0 322 34M390 0 380 30" stroke="#bf7926" stroke-width="3"/>
+  <path d="M0 212Q225 194 450 212V300H0Z" fill="#b8d78e"/>
+  <g stroke="#573523" stroke-width="4" stroke-linejoin="round">
+    <rect x="28" y="70" width="104" height="132" rx="6" fill="#ac683b"/>
+    <path d="M28 114H132M28 158H132"/>
+    <rect x="38" y="80" width="12" height="34" fill="#a73e25"/>
+    <rect x="52" y="86" width="12" height="28" fill="#9ed3c7"/>
+    <rect x="66" y="78" width="12" height="36" fill="#ffdf80"/>
+    <rect x="40" y="124" width="12" height="34" fill="#d693ad"/>
+    <rect x="54" y="130" width="12" height="28" fill="#789445"/>
+    <rect x="96" y="168" width="24" height="34" fill="#fff0a5"/>
+    <path d="M190 228V96" stroke-width="6"/>
+    <path d="M160 100H220L206 66H174Z" fill="#ffdf80"/>
+    <path d="M170 236H210" stroke-width="6"/>
+    <path d="M232 236Q240 150 330 146Q420 150 430 236Z" fill="#f0c75a"/>
+    <path d="M270 236Q290 196 340 192" fill="none" stroke="#c99a2e" stroke-width="3"/>
+    <path d="M300 236Q330 206 380 204" fill="none" stroke="#c99a2e" stroke-width="3"/>
+    <ellipse cx="330" cy="192" rx="34" ry="18" fill="#fff2d8"/>
+    <path d="M58 262H98L92 292H64Z" fill="#c57a31"/>
+  </g>
+  <circle cx="190" cy="118" r="38" fill="#fff6c8" opacity=".45"/>
+  <g fill="#6f8c50">
+    <circle cx="68" cy="250" r="9"/><circle cx="80" cy="242" r="9"/><circle cx="90" cy="252" r="9"/>
+  </g>
+</svg>

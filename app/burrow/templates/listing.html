@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block title %}{{ burrow.name }}{% endblock %}
+{% block content %}
+<div class="listing-head">
+  <small>{{ burrow.neighborhood }}</small>
+  <h1>{{ burrow.name }}</h1>
+  <p>Hosted by {{ burrow.host }} &middot; sleeps {{ burrow.sleeps }} &middot; {{ reviews|length }} review{{ "s" if reviews|length != 1 }}</p>
+</div>
+<div class="listing">
+  <div class="details">
+    <section class="gallery" aria-label="Photos">
+      <figure>
+        <img src="{{ url_for('burrow.photos', file=photos[0].file) }}" alt="{{ photos[0].caption }}">
+        <figcaption>{{ photos[0].caption }}</figcaption>
+      </figure>
+      <div class="thumbs">
+        {% for photo in photos %}
+          <a href="{{ url_for('burrow.photos', file=photo.file) }}" data-caption="{{ photo.caption }}"{% if loop.first %} aria-current="true"{% endif %}>
+            <img src="{{ url_for('burrow.photos', file=photo.thumb or photo.file) }}" alt="{{ photo.caption }}">
+          </a>
+        {% endfor %}
+      </div>
+    </section>
+    <section>
+      <h2>About this burrow</h2>
+      <p>{{ burrow.blurb }}</p>
+      <ul class="amenities">
+        {% for item in burrow.amenities.split('|') %}<li>{{ item }}</li>{% endfor %}
+      </ul>
+    </section>
+    <section>
+      <h2>Availability</h2>
+      <p class="hint">Select a check-in day, then a check-out day.</p>
+      <div class="months">
+        {% for first, weeks in months %}
+          <table class="cal">
+            <caption>{{ first.strftime('%B %Y') }}</caption>
+            <thead><tr>{% for name in ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'] %}<th scope="col">{{ name }}</th>{% endfor %}</tr></thead>
+            <tbody>
+              {% for week in weeks %}
+                <tr>
+                  {% for day, state in week %}
+                    <td class="{{ state }}">
+                      {%- if state == 'open' -%}
+                        <button type="button" data-date="{{ day.isoformat() }}" aria-label="{{ day.strftime('%A %d %B') }}">{{ day.day }}</button>
+                      {%- elif state == 'booked' -%}
+                        <span title="Booked">{{ day.day }}</span>
+                      {%- elif state == 'past' -%}
+                        <span>{{ day.day }}</span>
+                      {%- endif -%}
+                    </td>
+                  {% endfor %}
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        {% endfor %}
+      </div>
+      <p class="legend"><span class="key open"></span> Open <span class="key booked"></span> Booked</p>
+    </section>
+    <section>
+      <h2>Reviews</h2>
+      {% for item in reviews %}
+        <blockquote>
+          <p>&ldquo;{{ item.review }}&rdquo;</p>
+          <cite>{{ item.guest }}, {{ item.check_out|nice_date('%B %Y') }}</cite>
+        </blockquote>
+      {% else %}
+        <p>No reviews yet.</p>
+      {% endfor %}
+    </section>
+  </div>
+  <aside>
+    <form id="reserve" class="reserve panel" action="{{ url_for('burrow.checkout') }}" data-seeds="{{ burrow.seeds }}">
+      <p class="price"><strong>{{ burrow.seeds }} seeds</strong> / night</p>
+      <input type="hidden" name="listing" value="{{ burrow.id }}">
+      <div class="dates">
+        <label>Check-in <input type="date" name="check_in" value="{{ check_in }}" min="{{ today }}" required></label>
+        <label>Check-out <input type="date" name="check_out" value="{{ check_out }}" min="{{ today }}" required></label>
+      </div>
+      <output>Pick your dates to see the total.</output>
+      <button>Reserve</button>
+      <p class="hint">You won't pay until the next step.</p>
+    </form>
+  </aside>
+</div>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <h1>Cozy stays for small,<br>fluffy travelers.</h1>
+  <div class="finder">
+    <form action="{{ url_for('burrow.search') }}" role="search" data-suggest>
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+      </svg>
+      <input type="search" name="q" value="{{ term }}" aria-label="Burrow or neighborhood" placeholder="Burrow or neighborhood" autocomplete="off" aria-controls="suggestions">
+      <button>Search</button>
+    </form>
+    <div id="suggestions" class="suggestions" aria-live="polite" hidden></div>
+  </div>
+</section>
+<div class="section-title">
+  <h2>{% if term %}Stays for &ldquo;{{ term }}&rdquo;{% else %}Explore the burrows{% endif %}</h2>
+  {% if term %}<a href="{{ url_for('burrow.home') }}">Clear search</a>{% else %}<span>{{ burrows|length }} stays</span>{% endif %}
+</div>
+<div class="grid">
+  {% for place in burrows %}
+    <a class="card" href="{{ url_for('burrow.listing', listing_id=place.id) }}">
+      <img src="{{ url_for('burrow.photos', file=place.cover) }}" alt="">
+      <div>
+        <small>{{ place.neighborhood }}</small>
+        <h3>{{ place.name }}</h3>
+        <p>Hosted by {{ place.host }} &middot; sleeps {{ place.sleeps }}</p>
+        <div class="rate"><strong>{{ place.seeds }} seeds</strong> / night <span aria-hidden="true">&rarr;</span></div>
+      </div>
+    </a>
+  {% else %}
+    <p>No burrows found. Try a name like &ldquo;Cedar&rdquo; or a neighborhood like &ldquo;Clover Hollow&rdquo;.</p>
+  {% endfor %}
+</div>
+{% endblock %}
