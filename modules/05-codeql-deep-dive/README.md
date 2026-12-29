@@ -25,7 +25,7 @@
 
 - Required role and settings: Admin role on `<your-repo>`, your copy of the Burrow template in `<your-org>`. GitHub Actions is enabled. You finished Lab 1 in [M2: Code Security](../02-code-security/README.md), so CodeQL default setup is on, and the `legacy_stash()` alert in `app/vendor/cheekpouch/__init__.py` is still open.
 - Tools: Git, Visual Studio Code with the CodeQL extension (signed in to GitHub), and a terminal. You don't need to run Burrow.
-- CodeQL CLI: the workshop dev container and codespaces already include CodeQL CLI 2.27.7 on the `PATH`. If you work outside the dev container, download the CodeQL bundle (`codeql-bundle-<platform>.tar.zst`) from the [codeql-action releases](https://github.com/github/codeql-action/releases), extract it, and add the `codeql` folder to your `PATH`. Run this to check:
+- CodeQL CLI: the workshop dev container and codespaces already include CodeQL CLI 2.27.7 on the `PATH`. If you work outside the dev container, download the CodeQL bundle for your platform (`codeql-bundle-linux64.tar.zst`, `codeql-bundle-linux-arm64.tar.zst`, `codeql-bundle-osx64.tar.zst` or `codeql-bundle-win64.tar.zst`) from the [codeql-action releases](https://github.com/github/codeql-action/releases), extract it, and add the `codeql` folder to your `PATH`. Run this to check:
 
   ```shell
   codeql version
